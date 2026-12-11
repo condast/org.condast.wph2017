@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                        https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+  <!-- Link to the parent pom -->
+  <parent>
+      <groupId>org.condast.wph</groupId>
+      <artifactId>org.condast.wph.parent</artifactId>
+      <version>${revision}</version>
+      <relativePath>../org.condast.wph.project</relativePath>
+  </parent>
+
+    <artifactId>org.condast.wph.docker</artifactId>
+    <packaging>pom</packaging>
+
+    <name>org.condast.wph.docker</name>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

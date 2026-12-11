@@ -46,7 +46,6 @@
     <setAttribute key="selected_target_bundles">
         <setEntry value="com.google.gson@default:default"/>
         <setEntry value="com.ibm.icu@default:default"/>
-        <setEntry value="com.mysql.jdbc@default:default"/>
         <setEntry value="com.sun.activation.javax.activation@default:default"/>
         <setEntry value="com.sun.mail.javax.mail@default:default"/>
         <setEntry value="javassist@default:default"/>

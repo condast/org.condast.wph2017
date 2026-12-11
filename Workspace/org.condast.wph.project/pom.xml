@@ -55,6 +55,37 @@
                    <url>${p2.update.site}/${bundle.name}/</url>
                 </site>
             </distributionManagement>
+            <build>
+	            <pluginManagement>
+	                <plugins>
+	                    <plugin>
+	                        <groupId>org.codehaus.mojo</groupId>
+	                        <artifactId>exec-maven-plugin</artifactId>
+	                        <version>3.6.4</version>
+	                        <executions>
+	                            <execution>
+	                                <id>launch-local-karaf</id>
+	                                <phase>deploy</phase>
+	                                <goals>
+	                                    <goal>exec</goal>
+	                                </goals>
+	                                <configuration>
+	                                    <executable>powershell.exe</executable>
+	                                    <workingDirectory>${project.basedir}</workingDirectory>
+	                                    <arguments>
+									        <argument>-NoProfile</argument>
+									        <argument>-ExecutionPolicy</argument>
+									        <argument>Bypass</argument>
+									        <argument>-File</argument>
+									        <argument>${project.basedir}/scripts/launch-karaf.ps1</argument>
+	                                    </arguments>
+	                                </configuration>
+	                            </execution>
+	                        </executions>
+	                    </plugin>
+	                </plugins>
+	           </pluginManagement>
+        	</build>
         </profile>
         <profile>
             <id>cloud-deploy</id>
@@ -71,7 +102,6 @@
                    <id>nexus-eclipse-updates</id>
                    <url>${p2.update.site}/${bundle.name}/</url>
                 </site>
-
             </distributionManagement>
         </profile>
     </profiles>
@@ -84,6 +114,7 @@
     <module>../org.condast.wph.rest</module>
     <module>../org.condast.wph.feature</module>
     <module>../org.condast.wph.update</module>
+    <module>../org.condast.wph.docker</module>
   </modules>
   
     <build>
@@ -100,6 +131,9 @@
                 <artifactId>target-platform-configuration</artifactId>
                 <version>${tycho.version}</version>
                 <configuration>
+				    <dependency-resolution>
+                        <optionalDependencies>optional</optionalDependencies>
+                    </dependency-resolution>
                     <executionEnvironment>JavaSE-21</executionEnvironment>
 					<pomDependencies>consider</pomDependencies>
 					<target>

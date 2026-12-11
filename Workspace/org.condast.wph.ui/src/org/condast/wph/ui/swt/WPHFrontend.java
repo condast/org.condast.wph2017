@@ -205,12 +205,9 @@ public class WPHFrontend extends Composite {
 	
 	public void setEnvironment(  IContainerEnvironment ce ){
 		this.ce = ce;		
-	}
-
-	public void setupFrontEnd(){
 		ce.addListener( elistener);
 		buttonbar.setInput( ce );
-		setTime();
+		timeLabel.setText( ce.getSimulatedTime());	
 	}
 		
 	@SuppressWarnings({ "rawtypes", "unchecked" })
@@ -228,10 +225,6 @@ public class WPHFrontend extends Composite {
 		}
 	}
 
-	protected void setTime(){
-		timeLabel.setText( ce.getSimulatedTime());	
-	}
-	
 	@Override
 	protected void checkSubclass() {
 		// Disable the check that prevents subclassing of SWT components
@@ -260,7 +253,6 @@ public class WPHFrontend extends Composite {
 		public void notifyEvaluation(EvaluationEvent<Object> event) {
 			switch( event.getEvaluationEvent() ){
 			case INITIALISED:
-				setupFrontEnd();
 				break;
 			default:
 				break;
@@ -327,7 +319,7 @@ public class WPHFrontend extends Composite {
 						break;
 					case RESET:
 						ce.clear();
-						setTime();
+						timeLabel.setText( ce.getSimulatedTime());	
 					default:
 						break;
 					}
@@ -434,9 +426,11 @@ public class WPHFrontend extends Composite {
 
 		@Override
 		protected void onHandleSession(SessionEvent<EnvironmentEvent<Object>> sevent) {
+			if( ce == null )
+				return;
 			journeyViewer.setInput( ce.getJourneys());
 			jc.setInput(ce);
-			setTime();	
+			timeLabel.setText( ce.getSimulatedTime());	
 
 		}
 	}
