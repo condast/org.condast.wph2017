@@ -8,15 +8,15 @@
 package org.condast.wph.core.xml;
 
 import java.io.File;
-import java.io.InputStream;
+import java.net.URL;
 import java.util.Collection;
 import java.util.EnumSet;
 
 import org.condast.commons.data.latlng.LatLng;
+import org.condast.commons.preferences.xml.AbstractXMLBuilder;
+import org.condast.commons.preferences.xml.AbstractXmlHandler;
 import org.condast.commons.strings.StringStyler;
 import org.condast.commons.strings.StringUtils;
-import org.condast.commons.xml.AbstractXMLBuilder;
-import org.condast.commons.xml.AbstractXmlHandler;
 import org.condast.wph.core.definition.IModel;
 import org.condast.wph.core.lang.WPHLanguage;
 import org.condast.wph.core.model.Model;
@@ -71,7 +71,7 @@ public class XMLFactoryBuilder extends AbstractXMLBuilder<IModel<IModel.ModelTyp
 	}
 
 	public XMLFactoryBuilder( Class<?> clss ) {
-		this( clss.getResourceAsStream( S_DEFAULT_FOLDER + File.separator + S_DEFAULT_DESIGN_FILE) );
+		this( clss.getResource( S_DEFAULT_FOLDER + File.separator + S_DEFAULT_DESIGN_FILE) );
 	}
 
 	/**
@@ -81,8 +81,8 @@ public class XMLFactoryBuilder extends AbstractXMLBuilder<IModel<IModel.ModelTyp
 	 * @param location
 	 * @param builder
 	 */
-	public XMLFactoryBuilder( InputStream inp ) {
-		super( new XMLHandler(), inp);
+	public XMLFactoryBuilder( URL url ) {
+		super( new XMLHandler());
 	}
 
 	public static String getLocation( String defaultLocation ){
